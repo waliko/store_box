@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#102e25">
+    <meta name="description" content="Box Storage — учёт ящиков, содержимого и фотографий на складе.">
+    <title>Box Storage — учёт ящиков</title>
+    <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=1.1.0">
+    <link rel="stylesheet" href="/static/css/app.css?v=1.1.0">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <div class="app-shell">
+      <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="Основная навигация">
+        <a class="brand" href="/" data-link aria-label="Box Storage — на главную">
+          <span class="brand__mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+              <path d="m3.3 7 8.7 5 8.7-5"/>
+              <path d="M12 22V12"/>
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Box Storage</span>
+            <span class="brand__tagline">учёт ящиков</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="Разделы">
+          <p class="nav__label">Работа со складом</p>
+          <a class="nav-link" href="/" data-link data-nav="dashboard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            <span>Обзор</span>
+          </a>
+          <a class="nav-link" href="/boxes" data-link data-nav="boxes">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 2 9 4.9v10.2L12 22 3 17.1V6.9L12 2Z"/>
+              <path d="m3 6.9 9 4.9 9-4.9"/>
+              <path d="M12 22V11.8"/>
+              <path d="m7.5 4.45 9 4.9"/>
+            </svg>
+            <span>Ящики</span>
+          </a>
+          <a class="nav-link" href="/categories" data-link data-nav="categories">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.59 13.41 13.42 20.6a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z"/>
+              <circle cx="7" cy="7" r="1.2"/>
+            </svg>
+            <span>Категории</span>
+          </a>
+          <a class="nav-link" href="/search" data-link data-nav="search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span>Поиск по содержимому</span>
+          </a>
+        </nav>
+
+        <div class="sidebar__spacer"></div>
+
+        <div class="sidebar__note">
+          <span class="sidebar__note-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10Z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <div>
+            <strong>Локальное хранилище</strong>
+            <p>SQLite и фотографии остаются на этом сервере.</p>
+          </div>
+        </div>
+        <div class="sidebar__footer">
+          <span>Box Storage</span>
+          <span>v1.1.0</span>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="mobile-bar">
+          <button class="icon-btn mobile-bar__menu" id="menu-button" type="button" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+          <a class="mobile-brand" href="/" data-link aria-label="Box Storage — на главную">
+            <span class="brand__mark brand__mark--sm" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+                <path d="m3.3 7 8.7 5 8.7-5"/>
+                <path d="M12 22V12"/>
+              </svg>
+            </span>
+            <span>Box Storage</span>
+          </a>
+          <span class="mobile-bar__spacer"></span>
+          <a class="icon-btn mobile-bar__search" href="/search" data-link aria-label="Поиск по содержимому">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+          </a>
+        </header>
+
+        <main class="main" id="main" tabindex="-1">
+          <noscript>
+            <div class="noscript">Для работы веб-интерфейса включите JavaScript в браузере.</div>
+          </noscript>
+        </main>
+      </div>
+    </div>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+    <dialog class="modal" id="modal-root" aria-labelledby="modal-title"></dialog>
+    <dialog class="modal" id="confirm-dialog" aria-labelledby="confirm-title"></dialog>
+    <dialog class="lightbox" id="lightbox-dialog" aria-label="Просмотр фотографии"></dialog>
+
+    <script type="module" src="/static/js/app.js?v=1.1.0"></script>
+  </body>
+</html>
